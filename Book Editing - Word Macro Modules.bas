@@ -1,4 +1,3 @@
-Attribute VB_Name = "Module1"
 
 Sub RemoveHighlightAndFormattingRevisions()
     Dim rng As Range
@@ -180,6 +179,45 @@ Function ColorIndexName(ci As WdColorIndex) As String
     End Select
 End Function
 
+Sub FindNext_Yellow()
+    Dim r As Range
+    Set r = Selection.Range
+    r.Collapse wdCollapseEnd
+    
+    With r.Find
+        .ClearFormatting: .Highlight = True: .Forward = True: .Wrap = wdFindStop
+
+        Do While .Execute
+            If r.HighlightColorIndex = wdYellow Then
+                r.Select
+                Exit Sub
+            End If
+            r.Collapse wdCollapseEnd
+        Loop
+    End With
+    
+    MsgBox "No more highlights of this color were found."
+End Sub
+
+Sub FindNext_BrightGreen()
+    Dim r As Range
+    Set r = Selection.Range
+    r.Collapse wdCollapseEnd
+    
+    With r.Find
+        .ClearFormatting: .Highlight = True: .Forward = True: .Wrap = wdFindStop
+
+        Do While .Execute
+            If r.HighlightColorIndex = wdBrightGreen Then
+                r.Select
+                Exit Sub
+            End If
+            r.Collapse wdCollapseEnd
+        Loop
+    End With
+    
+    MsgBox "No more highlights of this color were found."
+End Sub
 
 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
@@ -376,5 +414,63 @@ ContinueLoop:
     MsgBox "No more matches found."
 End Sub
 
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+
+Sub HighlightText_Yellow()   'Yellow - General Edits
+    Selection.Range.HighlightColorIndex = wdYellow
+End Sub
+
+Sub HighlightText_BrightGreen()   'BrightGreen - Reading Bookmark
+    Selection.Range.HighlightColorIndex = wdBrightGreen
+End Sub
+
+Sub HighlightText_Red()   'Red - word echo
+    Selection.Range.HighlightColorIndex = wdRed
+End Sub
+
+Sub HighlightText_Green()   'Green - punctuation check
+    Selection.Range.HighlightColorIndex = wdGreen
+End Sub
+
+Sub HighlightText_Turquoise()   'Turquoise - Continuity error/check
+    Selection.Range.HighlightColorIndex = wdTurquoise
+End Sub
+
+Sub HighlightText_Pink()
+    Selection.Range.HighlightColorIndex = wdPink
+End Sub
+
+Sub HighlightText_Blue()
+    Selection.Range.HighlightColorIndex = wdBlue
+End Sub
+
+Sub HighlightText_DarkBlue()
+    Selection.Range.HighlightColorIndex = wdDarkBlue
+End Sub
+
+Sub HighlightText_Teal()
+    Selection.Range.HighlightColorIndex = wdTeal
+End Sub
+
+Sub HighlightText_Violet()
+    Selection.Range.HighlightColorIndex = wdViolet
+End Sub
+
+Sub HighlightText_DarkRed()
+    Selection.Range.HighlightColorIndex = wdDarkRed
+End Sub
+
+Sub HighlightText_DarkYellow()
+    Selection.Range.HighlightColorIndex = wdDarkYellow
+End Sub
+
+Sub HighlightText_Gray50()
+    Selection.Range.HighlightColorIndex = wdGray50
+End Sub
+
+Sub HighlightText_Gray25()
+    Selection.Range.HighlightColorIndex = wdGray25
+End Sub
 
 
